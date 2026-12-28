@@ -21,7 +21,7 @@ if not api_key:
     st.stop()
 
 client = genai.Client(
-    api_key=API_KEY,
+    api_key=api_key,
     http_options=types.HttpOptions(
         timeout=120000,
         retry_options=types.HttpRetryOptions(
