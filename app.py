@@ -6,6 +6,7 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 from pdf_reader import extract_page_chunks, get_embeddings, retrieve_relevant_page_chunks
+MODEL = "gemini-3.5-flash-lite"
 
 # ---------- Setup ----------
 st.set_page_config(page_title="DocuLens | AI PDF Workspace", page_icon="📚", layout="wide")
