@@ -10,12 +10,14 @@ from pdf_reader import extract_page_chunks, get_embeddings, retrieve_relevant_pa
 # ---------- Setup ----------
 st.set_page_config(page_title="DocuLens | AI PDF Workspace", page_icon="📚", layout="wide")
 load_dotenv()
-API_KEY = os.getenv("GEMINI_API_KEY")
-MODEL = "gemini-3.5-flash-lite"  # Keep the model that already works in your project.
-CACHE_FILE = ".doculens_embeddings.json"
 
-if not API_KEY:
-    st.error("GEMINI_API_KEY is missing. Add it to your .env file.")
+try:
+    api_key = st.secrets["GEMINI_API_KEY"]
+except (KeyError, FileNotFoundError):
+    api_key = os.getenv("GEMINI_API_KEY")
+
+if not api_key:
+    st.error("GEMINI_API_KEY is missing. Check Streamlit Secrets or your .env file.")
     st.stop()
 
 client = genai.Client(
